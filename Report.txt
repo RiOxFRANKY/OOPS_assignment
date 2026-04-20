@@ -1,0 +1,3889 @@
+=========================================================
+      ADVANCED OOPS ASSIGNMENTS COMPREHENSIVE REPORT     
+=========================================================
+
+
+
+************************************************************
+CHANGING TO: ASSIGNMENT 1
+************************************************************
+
+--------------------------------------------------
+FILE CODE: p1.java
+--------------------------------------------------
+import java.util.Scanner;
+
+public class p1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        short a = sc.nextShort();
+        short b = sc.nextShort();
+        
+        int sumInt = a + b;
+        short sumShort = (short)(a + b);
+        
+        System.out.println(sumInt);
+        System.out.println(sumShort);
+        
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p1.java
+--------------------------------------------------
+3
+3
+
+--------------------------------------------------
+FILE CODE: p2.java
+--------------------------------------------------
+import java.util.Scanner;
+
+class Circle {
+    public static final double PI = 3.14;
+    public double radius;
+
+    public Circle(double radius) {
+        this.radius = radius;
+    }
+
+    public Circle(Circle c) {
+        this.radius = c.radius;
+    }
+
+    public double getArea() {
+        return PI * radius * radius;
+    }
+}
+
+public class p2 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double r = sc.nextDouble();
+
+        Circle c1 = new Circle(r);
+        System.out.println(c1.getArea());
+
+        Circle c2 = c1; 
+        Circle c3 = new Circle(c1);
+
+        c1.radius = sc.nextDouble();
+
+        System.out.println(c1.getArea());
+        System.out.println(c2.getArea());
+        System.out.println(c3.getArea());
+
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p2.java
+--------------------------------------------------
+3.14
+12.56
+12.56
+3.14
+
+--------------------------------------------------
+FILE CODE: p3.java
+--------------------------------------------------
+import java.util.Scanner;
+
+public class p3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = i + 1;
+        }
+        
+        int step = 2;
+        int skipLimit = 1;
+        
+        while (skipLimit <= arr.length) {
+            int newLen = (arr.length + step - 1) / step;
+            int[] temp = new int[newLen];
+            int idx = 0;
+            
+            for (int i = 0; i < arr.length; i += step) {
+                temp[idx++] = arr[i];
+            }
+            arr = temp;
+            
+            for (int i = 0; i < arr.length; i++) {
+                System.out.print(arr[i]);
+                if (i < arr.length - 1) {
+                    System.out.print(" ");
+                }
+            }
+            System.out.println();
+            
+            skipLimit++;
+            step++;
+        }
+        
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p3.java
+--------------------------------------------------
+1
+
+--------------------------------------------------
+FILE CODE: p4.java
+--------------------------------------------------
+import java.util.Scanner;
+
+public class p4 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        String str1 = sc.nextLine();
+        String str2 = str1;
+        
+        System.out.println(str1 == str2);
+        System.out.println(str1.equals(str2));
+        
+        String str3 = sc.nextLine();
+        String str4 = sc.nextLine();
+        
+        System.out.println(str3 == str4);
+        System.out.println(str3.equals(str4));
+        
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p4.java
+--------------------------------------------------
+true
+true
+false
+false
+
+--------------------------------------------------
+FILE CODE: p5.java
+--------------------------------------------------
+import java.util.Scanner;
+
+class Display {
+    public void show(int a) {
+        System.out.println(a);
+    }
+
+    public void show(double a) {
+        System.out.println(a);
+    }
+}
+
+public class p5 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        short s = sc.nextShort();
+        double d = sc.nextDouble();
+
+        Display obj = new Display();
+        obj.show(s);
+        obj.show(d);
+
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p5.java
+--------------------------------------------------
+1
+2.0
+
+--------------------------------------------------
+FILE CODE: p6.java
+--------------------------------------------------
+import java.util.Scanner;
+
+class Pizza {
+    public void order(String size, String... toppings) {
+        System.out.println(size);
+        for (int i = 0; i < toppings.length; i++) {
+            System.out.println(toppings[i]);
+        }
+    }
+}
+
+public class p6 {
+    public static void main(String[] args) {
+        if (args.length > 0) {
+            String size = args[0];
+            System.out.println(size);
+            for (int i = 1; i < args.length; i++) {
+                System.out.println(args[i]);
+            }
+        } else {
+            Scanner sc = new Scanner(System.in);
+            String size = sc.next();
+            String remaining = sc.nextLine().trim();
+            String[] toppings = remaining.isEmpty() ? new String[0] : remaining.split(" ");
+            
+            Pizza p = new Pizza();
+            p.order(size, toppings);
+            
+            sc.close();
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p6.java
+--------------------------------------------------
+1
+
+--------------------------------------------------
+FILE CODE: p7.java
+--------------------------------------------------
+import java.util.Scanner;
+
+class BankAcct {
+    private String accountNumber;
+    private double balance;
+    private static double interestRate;
+
+    public BankAcct(String accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    public static void setInterestRate(double rate) {
+        interestRate = rate;
+    }
+
+    public static double getInterestRate() {
+        return interestRate;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public double calculateInterest() {
+        return balance * interestRate / 100.0;
+    }
+
+    public void showData(){
+        System.out.println("Account Number : " + this.accountNumber);
+        System.out.println("Balance : " + this.balance);
+    }
+}
+
+public class p7 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        double initialRate = sc.nextDouble();
+        BankAcct.setInterestRate(initialRate);
+        System.out.println(BankAcct.getInterestRate());
+        
+        String accNum = sc.next();
+        double bal = sc.nextDouble();
+        BankAcct acc = new BankAcct(accNum, bal);
+        
+        System.out.println(acc.getBalance());
+        System.out.println(acc.calculateInterest());
+        
+        double newRate = sc.nextDouble();
+        BankAcct.setInterestRate(newRate);
+        System.out.println(BankAcct.getInterestRate());
+        System.out.println(acc.calculateInterest());
+        
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p7.java
+--------------------------------------------------
+1.0
+3.0
+0.03
+4.0
+0.12
+
+--------------------------------------------------
+FILE CODE: p8.java
+--------------------------------------------------
+import java.util.Scanner;
+
+class Instructor {
+    private String name;
+    private String phoneNumber;
+
+    public void setInstructorData(String name, String phoneNumber) {
+        this.name = name;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public void viewInstructorData() {
+        System.out.println(name);
+        System.out.println(phoneNumber);
+    }
+}
+
+class TextBook {
+    private String title;
+    private String authorName;
+    private String publisher;
+
+    public void setTextBookData(String title, String authorName, String publisher) {
+        this.title = title;
+        this.authorName = authorName;
+        this.publisher = publisher;
+    }
+
+    public void viewTextBookData() {
+        System.out.println(title);
+        System.out.println(authorName);
+        System.out.println(publisher);
+    }
+}
+
+class Course {
+    private String courseName;
+    private Instructor instructor;
+    private TextBook textBook;
+
+    public void setCourseData(String courseName, Instructor instructor, TextBook textBook) {
+        this.courseName = courseName;
+        this.instructor = instructor;
+        this.textBook = textBook;
+    }
+
+    public void viewCourseData() {
+        System.out.println(courseName);
+        instructor.viewInstructorData();
+        textBook.viewTextBookData();
+    }
+}
+
+public class p8 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        Instructor inst = new Instructor();
+        String iName = sc.nextLine();
+        String iPhone = sc.nextLine();
+        inst.setInstructorData(iName, iPhone);
+        
+        TextBook tb = new TextBook();
+        String tTitle = sc.nextLine();
+        String tAuthor = sc.nextLine();
+        String tPublisher = sc.nextLine();
+        tb.setTextBookData(tTitle, tAuthor, tPublisher);
+        
+        Course c = new Course();
+        String cName = sc.nextLine();
+        c.setCourseData(cName, inst, tb);
+        
+        tb.viewTextBookData();
+        inst.viewInstructorData();
+        c.viewCourseData();
+        
+        sc.close();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p8.java
+--------------------------------------------------
+3
+4
+5
+1
+2
+1
+1
+2
+3
+4
+5
+
+
+
+************************************************************
+CHANGING TO: ASSIGNMENT 2
+************************************************************
+
+--------------------------------------------------
+FILE CODE: p1.java
+--------------------------------------------------
+import java.util.*;
+
+public class p1 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of lines: ");
+        int n = sc.nextInt();
+        int[] height = new int[n];
+        System.out.println("Enter heights:");
+        for (int i = 0; i < n; i++) {
+            height[i] = sc.nextInt();
+        }
+
+        int max_water = 0;
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                int h = Math.min(height[i], height[j]);
+                int w = j - i;
+                int area = h * w;
+                if (area > max_water) {
+                    max_water = area;
+                }
+            }
+        }
+
+        System.out.println("Largest container can hold: " + max_water);
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p1.java
+--------------------------------------------------
+Enter number of lines: Enter heights:
+Largest container can hold: 0
+
+--------------------------------------------------
+FILE CODE: p2.java
+--------------------------------------------------
+import java.util.*;
+
+public class p2 {
+    class Node {
+        int data;
+        Node next;
+        Node(int d) {
+            data = d;
+            next = null;
+        }
+    }
+    
+    Node head = null;
+    Node tail = null;
+    
+    public void addNode(int data) {
+        Node newNode = new Node(data);
+        if(head == null) {
+            head = newNode;
+            tail = newNode;
+            newNode.next = head;
+        } else {
+            tail.next = newNode;
+            tail = newNode;
+            tail.next = head;
+        }
+    }
+    
+    public int sumEven() {
+        if(head == null) return 0;
+        int sum = 0;
+        Node current = head;
+        do {
+            if(current.data % 2 == 0) {
+                sum += current.data;
+            }
+            current = current.next;
+        } while(current != head);
+        
+        return sum;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        p2 list = new p2();
+        System.out.print("Enter number of values: ");
+        int n = sc.nextInt();
+        for(int i=0; i<n; i++) {
+            System.out.print("Enter value: ");
+            list.addNode(sc.nextInt());
+        }
+        
+        System.out.println("Sum of all even numbers = " + list.sumEven());
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p2.java
+--------------------------------------------------
+Enter number of values: Enter value: Sum of all even numbers = 2
+
+--------------------------------------------------
+FILE CODE: p3.java
+--------------------------------------------------
+import java.util.*;
+
+public class p3 {
+    static class Node {
+        String data; 
+        Node left, right;
+        Node(String d) {
+            data = d;
+            left = right = null;
+        }
+    }
+    
+    public static void findPaths(Node root, String path, List<String> paths) {
+        if(root == null) return;
+        
+        path += root.data;
+        
+        if(root.left == null && root.right == null) {
+            paths.add(path);
+        } else {
+            path += "->";
+            findPaths(root.left, path, paths);
+            findPaths(root.right, path, paths);
+        }
+    }
+
+    public static Node buildTree(java.util.Scanner sc) {
+        String input = sc.next();
+        if (input.equalsIgnoreCase("null")) {
+            return null;
+        }
+        Node node = new Node(input);
+        System.out.print("Enter left child of " + input + " (or 'null'): ");
+        node.left = buildTree(sc);
+        System.out.print("Enter right child of " + input + " (or 'null'): ");
+        node.right = buildTree(sc);
+        return node;
+    }
+
+    public static void main(String[] args) {
+        java.util.Scanner sc = new java.util.Scanner(System.in);
+        System.out.print("Enter root node data (or 'null'): ");
+        Node root = buildTree(sc);
+        
+        List<String> paths = new ArrayList<String>();
+        findPaths(root, "", paths);
+        
+        System.out.print("Output: [");
+        for(int i=0; i<paths.size(); i++) {
+            System.out.print("\"" + paths.get(i) + "\"");
+            if(i != paths.size()-1) System.out.print(",");
+        }
+        System.out.println("]");
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p3.java
+--------------------------------------------------
+Enter root node data (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): Enter left child of 1 (or 'null'): Enter left child of 2 (or 'null'): Enter left child of 3 (or 'null'): Enter left child of 4 (or 'null'): Enter left child of 5 (or 'null'): 
+Exception in thread "main" java.util.NoSuchElementException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:975)
+	at java.base/java.util.Scanner.next(Scanner.java:1516)
+	at p3.buildTree(p3.java:28)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.buildTree(p3.java:34)
+	at p3.main(p3.java:43)
+
+--------------------------------------------------
+FILE CODE: p4.java
+--------------------------------------------------
+import java.util.*;
+
+class Account {
+    int accountNo;
+    double balance;
+    double interestRate;
+    
+    public void calculateInterest() {
+        double interest = balance * (interestRate / 100);
+        System.out.println("Interest for account " + accountNo + " is " + interest);
+    }
+    
+    public void display() {
+        System.out.println("Account: " + accountNo + ", Balance: " + balance);
+    }
+}
+
+class SavingsAccount extends Account {
+    public SavingsAccount(int acc, double bal) {
+        this.accountNo = acc;
+        this.balance = bal;
+        this.interestRate = 4.0; 
+    }
+}
+
+class CurrentAccount extends Account {
+    double overdraftLimit = 5000;
+    public CurrentAccount(int acc, double bal) {
+        this.accountNo = acc;
+        this.balance = bal;
+        this.interestRate = 2.0;
+    }
+    public void displayOverdraftAmount() {
+        System.out.println("Account " + accountNo + " Overdraft amount: " + overdraftLimit);
+    }
+}
+
+public class p4 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Account[] accounts = new Account[100];
+        int count = 0;
+        
+        while(true) {
+            System.out.println("\n--- Bank Menu ---");
+            System.out.println("1. Add Account");
+            System.out.println("2. Verify Account");
+            System.out.println("3. Display All Accounts");
+            System.out.println("4. Calculate Interest");
+            System.out.println("5. Exit");
+            System.out.print("Choice: ");
+            int ch = sc.nextInt();
+            
+            if(ch == 1) {
+                System.out.print("Enter Account No: ");
+                int acc = sc.nextInt();
+                System.out.print("Enter Balance: ");
+                double bal = sc.nextDouble();
+                System.out.print("Type (1 for Savings, 2 for Current): ");
+                int type = sc.nextInt();
+                if(type == 1) {
+                    accounts[count++] = new SavingsAccount(acc, bal);
+                } else {
+                    accounts[count++] = new CurrentAccount(acc, bal);
+                }
+                System.out.println("Account added successfully.");
+            }
+            else if(ch == 2) {
+                System.out.print("Enter Account No to verify: ");
+                int acc = sc.nextInt();
+                boolean found = false;
+                for(int i=0; i<count; i++) {
+                    if(accounts[i].accountNo == acc) {
+                        found = true;
+                        System.out.println("Account " + acc + " exists.");
+                        break;
+                    }
+                }
+                if(!found) System.out.println("Account not found.");
+            }
+            else if(ch == 3) {
+                System.out.println("--- All Accounts ---");
+                for(int i=0; i<count; i++) {
+                    accounts[i].display();
+                    if(accounts[i] instanceof CurrentAccount) {
+                        ((CurrentAccount)accounts[i]).displayOverdraftAmount();
+                    }
+                }
+            }
+            else if(ch == 4) {
+                for(int i=0; i<count; i++) {
+                    accounts[i].calculateInterest();
+                }
+            }
+            else if(ch == 5) {
+                System.out.println("Exiting...");
+                break;
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p4.java
+--------------------------------------------------
+--- Bank Menu ---
+1. Add Account
+2. Verify Account
+3. Display All Accounts
+4. Calculate Interest
+5. Exit
+Choice: Enter Account No: Enter Balance: Type (1 for Savings, 2 for Current): Account added successfully.
+
+--- Bank Menu ---
+1. Add Account
+2. Verify Account
+3. Display All Accounts
+4. Calculate Interest
+5. Exit
+Choice: Exiting...
+
+--------------------------------------------------
+FILE CODE: p5.java
+--------------------------------------------------
+import java.util.*;
+
+class Customer {
+    int id;
+    String name;
+    double currentLoanAmount;
+    String phone;
+    double creditLimit;
+    
+    public Customer(int id, String name, String phone) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+        this.currentLoanAmount = 0;
+        this.creditLimit = 10000; 
+    }
+    
+    public boolean askForLoan(double amount) {
+        if(currentLoanAmount + amount <= creditLimit) {
+            currentLoanAmount += amount;
+            return true;
+        }
+        return false;
+    }
+    
+    public void displayDetails() {
+        System.out.println("Credit Limit: " + creditLimit);
+        System.out.println("Current Loan: " + currentLoanAmount);
+        System.out.println("Loan amount you can still seek: " + (creditLimit - currentLoanAmount));
+    }
+    
+    public String toString() {
+        return name;
+    }
+}
+
+class PrivilegedCustomer extends Customer {
+    public PrivilegedCustomer(int id, String name, String phone) {
+        super(id, name, phone);
+        this.creditLimit = 50000; 
+    }
+}
+
+public class p5 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Customer[] customers = new Customer[100];
+        int count = 0;
+        
+        while(true) {
+            System.out.println("\n1. Add normal customer");
+            System.out.println("2. Add privileged customer");
+            System.out.println("3. Ask for loan");
+            System.out.println("4. Display loan details");
+            System.out.println("5. Change Name/Phone");
+            System.out.println("6. Print all customers");
+            System.out.println("7. Exit");
+            System.out.print("Choice: ");
+            int ch = sc.nextInt();
+            
+            if(ch == 1) {
+                System.out.print("ID: "); int id = sc.nextInt();
+                System.out.print("Name: "); String name = sc.next();
+                System.out.print("Phone: "); String phone = sc.next();
+                customers[count++] = new Customer(id, name, phone);
+                System.out.println("Customer added.");
+            } else if (ch == 2) {
+                System.out.print("ID: "); int id = sc.nextInt();
+                System.out.print("Name: "); String name = sc.next();
+                System.out.print("Phone: "); String phone = sc.next();
+                customers[count++] = new PrivilegedCustomer(id, name, phone);
+                System.out.println("Privileged Customer added.");
+            } else if (ch == 3) {
+                System.out.print("Enter ID: "); int id = sc.nextInt();
+                for(int i=0; i<count; i++) {
+                    if(customers[i].id == id) {
+                        System.out.print("Amount of loan: ");
+                        double amt = sc.nextDouble();
+                        if(customers[i].askForLoan(amt)) {
+                            System.out.println("Loan granted.");
+                        } else {
+                            System.out.println("Loan denied. Credit limit exceeded!");
+                        }
+                    }
+                }
+            } else if (ch == 4) {
+                System.out.print("Enter ID: "); int id = sc.nextInt();
+                for(int i=0; i<count; i++) {
+                    if(customers[i].id == id) {
+                        customers[i].displayDetails();
+                    }
+                }
+            } else if (ch == 5) {
+                System.out.print("Enter ID: "); int id = sc.nextInt();
+                for(int i=0; i<count; i++) {
+                    if(customers[i].id == id) {
+                        System.out.print("New Name: "); customers[i].name = sc.next();
+                        System.out.print("New Phone: "); customers[i].phone = sc.next();
+                        System.out.println("Details updated.");
+                    }
+                }
+            } else if (ch == 6) {
+                for(int i=0; i<count; i++) {
+                    System.out.println(customers[i].toString());
+                }
+            } else if (ch == 7) {
+                break;
+            }
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p5.java
+--------------------------------------------------
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: Enter ID: 
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: ID: Name: Phone: Privileged Customer added.
+
+1. Add normal customer
+2. Add privileged customer
+3. Ask for loan
+4. Display loan details
+5. Change Name/Phone
+6. Print all customers
+7. Exit
+Choice: 
+Exception in thread "main" java.util.NoSuchElementException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:975)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at p5.main(p5.java:59)
+
+--------------------------------------------------
+FILE CODE: p6.java
+--------------------------------------------------
+import java.util.*;
+
+class Int extends Object {
+    int x;
+
+    public Int(int a) {
+        x = a;
+    }
+
+    @Override
+    public String toString() {
+        return String.valueOf(x);
+    }
+}
+
+public class p6 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter an integer: ");
+        int input = sc.nextInt();
+        Int x = new Int(input);
+        System.err.println(x);
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p6.java
+--------------------------------------------------
+Enter an integer: 
+1
+
+--------------------------------------------------
+FILE CODE: p7.java
+--------------------------------------------------
+import java.util.*;
+
+public class p7 {
+
+    public static String longestPalindrome(String s) {
+        if (s == null || s.length() == 0)
+            return "";
+
+        String T = preprocess(s);
+        char[] S = T.toCharArray();
+        int[] P = new int[S.length];
+
+        int c = 0, r = 0;
+
+        for (int i = 1; i < S.length - 1; i++) {
+            int m = 2 * c - i;
+
+            if (i < r)
+                P[i] = Math.min(r - i, P[m]);
+
+            while (S[i + 1 + P[i]] == S[i - 1 - P[i]])
+                P[i]++;
+
+            if (i + P[i] > r) {
+                c = i;
+                r = i + P[i];
+            }
+        }
+
+        int max = 0, idx = 0;
+        for (int i = 1; i < P.length - 1; i++) {
+            if (P[i] > max) {
+                max = P[i];
+                idx = i;
+            }
+        }
+
+        int start = (idx - max) / 2;
+        return s.substring(start, start + max);
+    }
+
+    private static String preprocess(String s) {
+        StringBuilder sb = new StringBuilder("^");
+        for (char c : s.toCharArray()) {
+            sb.append("#").append(c);
+        }
+        sb.append("#$");
+        return sb.toString();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String s = sc.nextLine();
+        System.out.println(longestPalindrome(s));
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p7.java
+--------------------------------------------------
+Enter a string: 1
+
+--------------------------------------------------
+FILE CODE: p8.java
+--------------------------------------------------
+import java.util.*;
+
+class StringReverse implements CharSequence {
+    String val;
+
+    public StringReverse(String temp) {
+        this.val = temp;
+    }
+
+    @Override
+    public char charAt(int x) {
+        if (x >= val.length())
+            throw new IndexOutOfBoundsException("Index Out of Bounds");
+
+        return this.val.charAt(val.length() - 1 - x);
+    }
+
+    @Override
+    public int length() {
+        return this.val.length();
+    }
+
+    @Override
+    public CharSequence subSequence(int i, int j) {
+
+        if (i >= val.length() || j >= val.length())
+            throw new IndexOutOfBoundsException("Index Out of Bounds");
+
+        int n = this.length();
+        return this.val.subSequence(n - 1 - j, n - 1 - i);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder(this.val);
+        return result.reverse().toString();
+    }
+}
+
+public class p8 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a sentence to reverse: ");
+        String input = sc.nextLine();
+        StringReverse sr = new StringReverse(input);
+        System.out.println(sr.toString());
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p8.java
+--------------------------------------------------
+Enter a sentence to reverse: 1
+
+--------------------------------------------------
+FILE CODE: p9.java
+--------------------------------------------------
+import java.util.*;
+
+
+interface Explore {
+    public void explore();
+}
+
+abstract class PlanetExplorer implements Explore {
+    protected final String name;
+
+    public PlanetExplorer(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+}
+
+class MarsExplorer extends PlanetExplorer {
+
+    public MarsExplorer(String name) {
+        super(name);
+    }
+
+    @Override
+    public void explore() {
+        System.out.println(this.name + " is Exploring Mars");
+    }
+}
+
+class VenusExplorer extends PlanetExplorer {
+
+    public VenusExplorer(String name) {
+        super(name);
+    }
+
+    @Override
+    public void explore() {
+        System.out.println(this.name + " is Exploring Venus");
+    }
+}
+
+class SaturnExplorer extends PlanetExplorer {
+
+    public SaturnExplorer(String name) {
+        super(name);
+    }
+
+    @Override
+    public void explore() {
+        System.out.println(this.name + " is Exploring Saturn");
+    }
+}
+
+public class p9 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter name for Mars Explorer: ");
+        MarsExplorer a = new MarsExplorer(sc.nextLine());
+        System.out.print("Enter name for Venus Explorer: ");
+        VenusExplorer b = new VenusExplorer(sc.nextLine());
+        System.out.print("Enter name for Saturn Explorer: ");
+        SaturnExplorer c = new SaturnExplorer(sc.nextLine());
+        System.out.println(a.getName());
+        a.explore();
+        System.out.println(b.getName());
+        b.explore();
+        System.out.println(c.getName());
+        c.explore();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: p9.java
+--------------------------------------------------
+Enter name for Mars Explorer: Enter name for Venus Explorer: Enter name for Saturn Explorer: 1
+1 is Exploring Mars
+2
+2 is Exploring Venus
+3
+3 is Exploring Saturn
+
+
+
+************************************************************
+CHANGING TO: ASSIGNMENT 3
+************************************************************
+
+--------------------------------------------------
+FILE CODE: P1.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
+
+interface Task1 {
+    void solve();
+}
+
+abstract class Program1 implements Task1 {
+    protected int n;
+    protected int k;
+    protected Scanner sc;
+    
+    public Program1(Scanner sc) {
+        this.sc = sc;
+    }
+}
+
+public class P1 extends Program1 {
+    
+    public P1(Scanner sc) {
+        super(sc);
+    }
+    
+    @Override
+    public void solve() {
+        System.out.println("Enter n:");
+        n = sc.nextInt();
+        System.out.println("Enter k:");
+        k = sc.nextInt();
+        
+        int x = Math.min(n / 2, k);
+        System.out.println("Max types of sweets Subham can eat: " + x);
+        
+        System.out.println("Possible combinations:");
+        List<List<Integer>> combos = new ArrayList<>();
+        backtrack(1, k, x, new ArrayList<>(), combos);
+        
+        for (int i = 0; i < Math.min(10, combos.size()); i++) {
+            System.out.println(combos.get(i));
+        }
+    }
+    
+    private void backtrack(int start, int end, int left, List<Integer> curr, List<List<Integer>> res) {
+        if (left == 0) {
+            res.add(new ArrayList<>(curr));
+            return;
+        }
+        for (int i = start; i <= end; i++) {
+            curr.add(i);
+            backtrack(i + 1, end, left - 1, curr, res);
+            curr.remove(curr.size() - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        P1 obj = new P1(sc);
+        obj.solve();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P1.java
+--------------------------------------------------
+Enter n:
+Enter k:
+Max types of sweets Subham can eat: 0
+Possible combinations:
+[]
+
+--------------------------------------------------
+FILE CODE: P2.java
+--------------------------------------------------
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Scanner;
+import java.util.TreeMap;
+import java.util.Comparator;
+import java.util.Map;
+
+interface Task2 {
+    void solve();
+}
+
+abstract class Program2 implements Task2 {
+    protected String path;
+    protected Scanner sc;
+    
+    public Program2(Scanner sc) {
+        this.sc = sc;
+    }
+}
+
+public class P2 extends Program2 {
+
+    public P2(Scanner sc) {
+        super(sc);
+    }
+    
+    @Override
+    public void solve() {
+        System.out.println("Enter file path:");
+        path = sc.nextLine();
+        
+        TreeMap<String, Integer> map = new TreeMap<>(new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                return b.compareTo(a);
+            }
+        });
+        
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] words = line.toLowerCase().split("\\W+");
+                for (String w : words) {
+                    if (!w.isEmpty()) {
+                        map.put(w, map.getOrDefault(w, 0) + 1);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+            return;
+        }
+        
+        if (map.isEmpty()) {
+            System.out.println("Empty.");
+            return;
+        }
+        
+        for (Map.Entry<String, Integer> entry : map.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+        
+        Map.Entry<String, Integer> max = null;
+        Map.Entry<String, Integer> min = null;
+        
+        for (Map.Entry<String, Integer> entry : map.entrySet()) {
+            if (max == null || entry.getValue() > max.getValue()) max = entry;
+            if (min == null || entry.getValue() < min.getValue()) min = entry;
+        }
+        
+        System.out.println("Max: " + max.getKey() + " (" + max.getValue() + ")");
+        System.out.println("Min: " + min.getKey() + " (" + min.getValue() + ")");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        P2 obj = new P2(sc);
+        obj.solve();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P2.java
+--------------------------------------------------
+Enter file path:
+Error: 1 (The system cannot find the file specified)
+
+--------------------------------------------------
+FILE CODE: P3.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.List;
+import java.util.ArrayList;
+
+interface Task3 {
+    void solve();
+}
+
+abstract class Program3 implements Task3 {
+    protected Scanner sc;
+    
+    public Program3(Scanner sc) {
+        this.sc = sc;
+    }
+}
+
+class Node {
+    String name;
+    Node left;
+    Node right;
+    
+    public Node(String name) {
+        this.name = name;
+    }
+}
+
+public class P3 extends Program3 {
+    
+    private int idx = 0;
+    private Map<String, Integer> map = new HashMap<>();
+
+    public P3(Scanner sc) {
+        super(sc);
+    }
+    
+    @Override
+    public void solve() {
+        System.out.println("Enter preorder:");
+        String[] pre = sc.nextLine().split(" ");
+        
+        System.out.println("Enter inorder:");
+        String[] in = sc.nextLine().split(" ");
+        
+        for (int i = 0; i < in.length; i++) {
+            map.put(in[i], i);
+        }
+        
+        Node root = makeTree(pre, in, 0, in.length - 1);
+        
+        Map<Integer, List<String>> depthMap = new HashMap<>();
+        dfs(root, 0, depthMap);
+        
+        for (Map.Entry<Integer, List<String>> e : depthMap.entrySet()) {
+            if (e.getValue().size() > 1) {
+                System.out.println("Gen " + e.getKey() + ": " + e.getValue());
+            }
+        }
+    }
+    
+    private Node makeTree(String[] pre, String[] in, int start, int end) {
+        if (start > end) return null;
+        
+        String val = pre[idx++];
+        Node n = new Node(val);
+        
+        if (start == end) return n;
+        
+        int inIdx = map.get(val);
+        
+        n.left = makeTree(pre, in, start, inIdx - 1);
+        n.right = makeTree(pre, in, inIdx + 1, end);
+        
+        return n;
+    }
+    
+    private void dfs(Node n, int d, Map<Integer, List<String>> m) {
+        if (n == null) return;
+        m.putIfAbsent(d, new ArrayList<>());
+        m.get(d).add(n.name);
+        dfs(n.left, d + 1, m);
+        dfs(n.right, d + 1, m);
+    }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        P3 obj = new P3(sc);
+        obj.solve();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P3.java
+--------------------------------------------------
+Enter preorder:
+Enter inorder:
+
+--------------------------------------------------
+FILE CODE: P4.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
+
+interface Task4 {
+    void solve();
+}
+
+abstract class Program4 implements Task4 {
+    protected Scanner sc;
+    
+    public Program4(Scanner sc) {
+        this.sc = sc;
+    }
+}
+
+public class P4 extends Program4 {
+
+    public P4(Scanner sc) {
+        super(sc);
+    }
+    
+    @Override
+    public void solve() {
+        System.out.println("n:");
+        int n = sc.nextInt();
+        
+        List<Integer> list = new ArrayList<>();
+        System.out.println("scores:");
+        for (int i = 0; i < n; i++) {
+            list.add(sc.nextInt());
+        }
+        
+        List<Integer> scores = new ArrayList<>(list);
+        boolean flag = true;
+        
+        while (flag && !scores.isEmpty()) {
+            flag = false;
+            long val = 1;
+            
+            for (int s : scores) {
+                val *= s;
+                if (val > Integer.MAX_VALUE || val < Integer.MIN_VALUE) {
+                    flag = true;
+                    break;
+                }
+            }
+            
+            if (flag) {
+                int maxIdx = 0;
+                for (int i = 1; i < scores.size(); i++) {
+                    if (scores.get(i) > scores.get(maxIdx)) maxIdx = i;
+                }
+                scores.remove(maxIdx);
+            }
+        }
+        
+        int m = scores.size();
+        int[] res = new int[m];
+        int[] L = new int[m];
+        int[] R = new int[m];
+        
+        if (m > 0) {
+            L[0] = 1;
+            for (int i = 1; i < m; i++) L[i] = L[i - 1] * scores.get(i - 1);
+            
+            R[m - 1] = 1;
+            for (int i = m - 2; i >= 0; i--) R[i] = R[i + 1] * scores.get(i + 1);
+            
+            for (int i = 0; i < m; i++) {
+                res[i] = L[i] * R[i];
+                System.out.println(scores.get(i) + " -> " + res[i]);
+            }
+        }
+    }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        P4 obj = new P4(sc);
+        obj.solve();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P4.java
+--------------------------------------------------
+n:
+scores:
+2 -> 1
+
+--------------------------------------------------
+FILE CODE: P5.java
+--------------------------------------------------
+import java.util.Scanner;
+
+interface Task5 {
+    void solve();
+}
+
+abstract class Program5 implements Task5 {
+    protected int x = 0;
+}
+
+public class P5 extends Program5 {
+
+    private final Object lk = new Object();
+    
+    class T1 extends Thread {
+        private Scanner sc;
+        
+        public T1(Scanner sc) {
+            this.sc = sc;
+        }
+        
+        @Override
+        public void run() {
+            synchronized (lk) {
+                System.out.println("inc:");
+                int val = sc.nextInt();
+                x += val;
+            }
+        }
+    }
+    
+    class T2 extends Thread {
+        private int val;
+        
+        public T2(int val) {
+            this.val = val;
+        }
+        
+        @Override
+        public void run() {
+            synchronized (lk) {
+                x -= val;
+                System.out.println("dec " + val);
+            }
+        }
+    }
+    
+    @Override
+    public void solve() {
+        Scanner sc = new Scanner(System.in);
+        for (int i = 0; i < 3; i++) {
+            x = 0;
+            
+            Thread a = new T1(sc);
+            Thread b = new T1(sc);
+            Thread c = new T2(5);
+            Thread d = new T2(5);
+            
+            a.start();
+            b.start();
+            c.start();
+            d.start();
+            
+            try {
+                a.join(); b.join(); c.join(); d.join();
+            } catch (Exception e) {}
+            
+            System.out.println("val: " + x);
+        }
+    }
+    
+    public static void main(String[] args) {
+        P5 obj = new P5();
+        obj.solve();
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P5.java
+--------------------------------------------------
+inc:
+dec 5
+inc:
+dec 5
+val: -7
+inc:
+inc:
+dec 5
+dec 5
+val: -3
+inc:
+inc:
+dec 5
+dec 5
+val: -4
+
+--------------------------------------------------
+FILE CODE: P6.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+interface Task6 {
+    void solve();
+}
+
+abstract class Program6 implements Task6 {
+    protected int n;
+    public Program6(int n) { this.n = n; }
+}
+
+class FB {
+    private int n;
+    private int i = 1;
+    private Lock lk = new ReentrantLock();
+    private Condition c = lk.newCondition();
+
+    public FB(int n) { this.n = n; }
+
+    public void f() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 3 == 0 && i % 5 != 0) { System.out.println("fizz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void b() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 3 != 0 && i % 5 == 0) { System.out.println("buzz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void fb() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 3 == 0 && i % 5 == 0) { System.out.println("fizzbuzz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void num() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 3 != 0 && i % 5 != 0) { System.out.println(i); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+}
+
+public class P6 extends Program6 {
+
+    public P6(int n) { super(n); }
+
+    @Override
+    public void solve() {
+        for (int k = 0; k < 2; k++) {
+            FB fb = new FB(n);
+            ExecutorService ex = Executors.newFixedThreadPool(4);
+
+            ex.submit(() -> fb.f());
+            ex.submit(() -> fb.b());
+            ex.submit(() -> fb.fb());
+            ex.submit(() -> fb.num());
+
+            ex.shutdown();
+            try { ex.awaitTermination(1, TimeUnit.MINUTES); } catch (Exception e) {}
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("max:");
+            int n = sc.nextInt();
+            P6 obj = new P6(n);
+            obj.solve();
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P6.java
+--------------------------------------------------
+max:
+1
+1
+
+--------------------------------------------------
+FILE CODE: P7.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.concurrent.locks.Condition;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
+interface Task7 {
+    void solve();
+}
+
+abstract class Program7 implements Task7 {
+    protected int n;
+    public Program7(int n) { this.n = n; }
+}
+
+class ModFB {
+    private int n;
+    private int i = 1;
+    private Lock lk = new ReentrantLock();
+    private Condition c = lk.newCondition();
+
+    public ModFB(int n) { this.n = n; }
+
+    public void fb() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 5 == 0 && i % 7 == 0) { System.out.println("fizzbuzz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void f() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 5 == 0 && i % 9 != 0 && !(i % 5 == 0 && i % 7 == 0)) { System.out.println("fizz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void b() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                if (i % 7 == 0 && i % 3 != 0 && !(i % 5 == 0 && i % 7 == 0)) { System.out.println("buzz"); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+
+    public void num() {
+        while (true) {
+            lk.lock();
+            try {
+                if (i > n) return;
+                boolean a = i % 5 == 0 && i % 7 == 0;
+                boolean b = i % 5 == 0 && i % 9 != 0;
+                boolean d = i % 7 == 0 && i % 3 != 0;
+                
+                if (!a && !b && !d) { System.out.println(i); i++; c.signalAll(); }
+                else { c.await(); }
+            } catch (Exception e) {} finally { lk.unlock(); }
+        }
+    }
+}
+
+public class P7 extends Program7 {
+
+    public P7(int n) { super(n); }
+
+    @Override
+    public void solve() {
+        ModFB fb = new ModFB(n);
+        
+        Thread t1 = new Thread(() -> fb.fb());
+        Thread t2 = new Thread(() -> fb.f());
+        Thread t3 = new Thread(() -> fb.b());
+        Thread t4 = new Thread(() -> fb.num());
+        
+        t1.start(); t2.start(); t3.start(); t4.start();
+        
+        try { t1.join(); t2.join(); t3.join(); t4.join(); } catch (Exception e) {}
+    }
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("n:");
+            int max = sc.nextInt();
+            P7 obj = new P7(max);
+            obj.solve();
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P7.java
+--------------------------------------------------
+n:
+1
+
+--------------------------------------------------
+FILE CODE: P8.java
+--------------------------------------------------
+import java.util.Scanner;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
+
+interface Task8 {
+    void solve();
+}
+
+abstract class Program8 implements Task8 {
+    protected int n;
+    public Program8(int n) { this.n = n; }
+}
+
+class NB {
+    private String m = "Empty";
+    private ReentrantReadWriteLock lk = new ReentrantReadWriteLock();
+
+    public void read(String id) {
+        boolean r = false;
+        while (!r) {
+            if (lk.readLock().tryLock()) {
+                r = true;
+                try {
+                    System.out.println(id + " -> " + m);
+                    Thread.sleep(800);
+                } catch (Exception e) {} finally { lk.readLock().unlock(); }
+            } else {
+                System.out.println(id + " waiting");
+                try { Thread.sleep(400); } catch (Exception e) {}
+            }
+        }
+    }
+
+    public void write(String id, String content) {
+        boolean w = false;
+        while (!w) {
+            if (lk.writeLock().tryLock()) {
+                w = true;
+                try {
+                    System.out.println(id + " writing");
+                    Thread.sleep(1700);
+                    m = content;
+                    System.out.println(id + " done");
+                } catch (Exception e) {} finally { lk.writeLock().unlock(); }
+            } else {
+                System.out.println(id + " waiting to write");
+                try { Thread.sleep(400); } catch (Exception e) {}
+            }
+        }
+    }
+}
+
+public class P8 extends Program8 {
+
+    public P8(int n) { super(n); }
+
+    @Override
+    public void solve() {
+        NB b = new NB();
+        
+        for (int i = 0; i < n; i++) {
+            final int id = i;
+            Thread t = new Thread(() -> {
+                try { Thread.sleep((long)(Math.random() * 900)); } catch (Exception e) {}
+                b.read("R" + id);
+            });
+            t.start();
+        }
+        
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("Msg A:");
+            String mA = sc.nextLine();
+            Thread wa = new Thread(() -> b.write("WA", mA));
+            
+            System.out.println("Msg B:");
+            String mB = sc.nextLine();
+            Thread wb = new Thread(() -> b.write("WB", mB));
+            
+            wa.start();
+            wb.start();
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.println("readers:");
+            int n = sc.nextInt();
+            P8 obj = new P8(n);
+            obj.solve();
+        }
+    }
+}
+
+
+--------------------------------------------------
+FILE OUTPUT: P8.java
+--------------------------------------------------
+readers:
+Msg A:
+R0 -> Empty
+
+Exception in thread "main" java.util.NoSuchElementException: No line found
+	at java.base/java.util.Scanner.nextLine(Scanner.java:1690)
+	at P8.solve(P8.java:71)
+	at P8.main(P8.java:88)
+
+
+
+************************************************************
+CHANGING TO: ASSIGNMENT 4
+************************************************************
+
+--------------------------------------------------
+FILE CODE: assign1.py
+--------------------------------------------------
+def prime_generator():
+    primes = []         
+    num = 2             
+
+    while True:         
+        is_prime = True
+
+       
+        for p in primes: # here i am checing the condition by the previous primes number .
+            if p * p > num:
+                break
+            if num % p == 0:
+                is_prime = False
+                break
+
+        if is_prime:
+            primes.append(num)
+            yield num    
+
+        num += 1
+
+
+
+gen = prime_generator()
+
+for _ in range(20):     
+    print(next(gen))
+
+
+--------------------------------------------------
+FILE OUTPUT: assign1.py
+--------------------------------------------------
+2
+3
+5
+7
+11
+13
+17
+19
+23
+29
+31
+37
+41
+43
+47
+53
+59
+61
+67
+71
+
+--------------------------------------------------
+FILE CODE: assign10.py
+--------------------------------------------------
+#Write a code which yields all terms of the geometric progression a, aq, aq2  , aq3  , ....
+# When the progression produces a term that is greater than 100,000, the generator stops
+# (with a return statement). Compute total time and time within the loop.
+
+import time 
+
+def geometrical_progression(a,q):
+          term=a
+          while term<=100000:
+                    yield term
+                    term*=q
+          return 
+
+a=float(input("Enter the first term"))
+q=float(input("ENter the ratio of the progression"))
+
+start_time=time.time()
+gen=geometrical_progression(a,q)
+
+for value in gen:
+          start_loop=time.time()
+          print(value)
+          end_loop=time.time()
+          loop_time=end_loop-start_loop
+
+end_time=time.time()
+
+print("\nTotal execution time:", end_time - start_time)
+print("Time spent inside loop:", loop_time)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign10.py
+--------------------------------------------------
+Enter the first termENter the ratio of the progression1.0
+2.0
+4.0
+8.0
+16.0
+32.0
+64.0
+128.0
+256.0
+512.0
+1024.0
+2048.0
+4096.0
+8192.0
+16384.0
+32768.0
+65536.0
+
+Total execution time: 0.0004911422729492188
+Time spent inside loop: 9.5367431640625e-07
+
+--------------------------------------------------
+FILE CODE: assign11.py
+--------------------------------------------------
+class TextAnalyzer:
+
+    @classmethod
+    def analyze(cls, text):
+        text = text.lower()
+        cleaned = ""
+        for ch in text:
+            if ch.isalnum() or ch == " ":
+                cleaned += ch
+            else:
+                cleaned += " "
+    
+        words = cleaned.split()
+        
+        unique_words = set(words)
+        
+        palindromes = []
+        for w in unique_words:
+            if len(w) > 1 and w == w[::-1]:
+                palindromes.append(w)
+        
+        return unique_words, palindromes
+
+
+text = input("Enter text: ")
+
+unique, pal = TextAnalyzer.analyze(text)
+
+print("Unique words:", sorted(unique))
+print("Palindrome words:", sorted(pal))
+
+
+--------------------------------------------------
+FILE OUTPUT: assign11.py
+--------------------------------------------------
+Enter text: Unique words: ['1']
+Palindrome words: []
+
+--------------------------------------------------
+FILE CODE: assign12.py
+--------------------------------------------------
+class BankAccount:
+    def __init__(self, account_no, balance=0, pin="0000"):
+        self.account_no = account_no
+        self._balance = balance
+        self._pin = pin
+
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+            return f"Balance: {self._balance}"
+        return "Invalid deposit"
+
+    def withdraw(self, amount, pin):
+        if pin != self._pin:
+            return "Incorrect PIN"
+        if amount > self._balance:
+            return "Insufficient balance"
+        self._balance -= amount
+        return f"Balance: {self._balance}"
+
+    def get_balance(self, pin):
+        if pin != self._pin:
+            return "Incorrect PIN"
+        return f"Balance: {self._balance}"
+
+    def change_pin(self, old_pin, new_pin):
+        if old_pin == self._pin:
+            self._pin = new_pin
+            return "PIN changed successfully"
+        return "Incorrect old PIN"
+
+
+
+class SavingsAccount(BankAccount):
+    def __init__(self, account_no, balance=0, pin="0000", interest_rate=0.05):
+        super().__init__(account_no, balance, pin)
+        self.interest_rate = interest_rate
+
+    def add_interest(self):
+        interest = self._balance * self.interest_rate
+        self._balance += interest
+        return f"Balance after interest: {self._balance}"
+
+
+
+class FeeSavingsAccount(SavingsAccount):
+    def __init__(self, account_no, balance=0, pin="0000", interest_rate=0.05, fee=10):
+        super().__init__(account_no, balance, pin, interest_rate)
+        self.fee = fee
+
+    def withdraw(self, amount, pin):
+        total = amount + self.fee
+        return super().withdraw(total, pin)
+
+
+
+acc_no = input("Enter Account Number: ")
+balance = float(input("Enter initial balance: "))
+pin = input("Set your PIN: ")
+interest = float(input("Enter interest rate (e.g., 0.05): "))
+fee = float(input("Enter withdrawal fee: "))
+
+acc = FeeSavingsAccount(acc_no, balance, pin, interest, fee)
+
+print("\nAccount created successfully!")
+
+while True:
+    print("\n1. Deposit")
+    print("2. Withdraw")
+    print("3. Check Balance")
+    print("4. Add Interest")
+    print("5. Change PIN")
+    print("6. Show Account Number")
+    print("7. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == '1':
+        amt = float(input("Enter amount: "))
+        print(acc.deposit(amt))
+
+    elif choice == '2':
+        amt = float(input("Enter amount: "))
+        p = input("Enter PIN: ")
+        print(acc.withdraw(amt, p))
+
+    elif choice == '3':
+        p = input("Enter PIN: ")
+        print(acc.get_balance(p))
+
+    elif choice == '4':
+        print(acc.add_interest())
+
+    elif choice == '5':
+        old = input("Enter old PIN: ")
+        new = input("Enter new PIN: ")
+        print(acc.change_pin(old, new))
+
+    elif choice == '6':
+        print("Account Number:", acc.account_no)
+
+    elif choice == '7':
+        print("Exiting...")
+        break
+
+    else:
+        print("Invalid choice")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign12.py
+--------------------------------------------------
+Enter Account Number: Enter initial balance: Set your PIN: Enter interest rate (e.g., 0.05): Enter withdrawal fee: 
+Account created successfully!
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter amount: Balance: 4.0
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: Enter new PIN: Incorrect old PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter PIN: Incorrect PIN
+
+1. Deposit
+2. Withdraw
+3. Check Balance
+4. Add Interest
+5. Change PIN
+6. Show Account Number
+7. Exit
+Enter choice: Enter old PIN: 
+Traceback (most recent call last):
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign12.py", line 95, in <module>
+    old = input("Enter old PIN: ")
+EOFError: EOF when reading a line
+
+--------------------------------------------------
+FILE CODE: assign13.py
+--------------------------------------------------
+from collections import Counter
+
+class CustomString:
+    def __init__(self, text):
+        self.text = text
+
+    def __len__(self):
+        words = self.text.split()
+        count = Counter(words)
+
+        repeated = [word for word, c in count.items() if c > 1]
+
+        if repeated:
+            return sum(len(word) * count[word] for word in repeated)
+        else:
+            return len(self.text)
+
+    def most_frequent(self):
+        words = self.text.split()
+        count = Counter(words)
+        return count.most_common()
+
+
+print("Enter the text string")
+text=input()
+obj = CustomString(text)
+print("Overloaded len():", len(obj))
+print("Most frequent words:", obj.most_frequent())
+
+
+--------------------------------------------------
+FILE OUTPUT: assign13.py
+--------------------------------------------------
+Enter the text string
+Overloaded len(): 1
+Most frequent words: [('1', 1)]
+
+--------------------------------------------------
+FILE CODE: assign14.py
+--------------------------------------------------
+import heapq
+
+class PriorityQueue:
+    def __init__(self):
+        self.queue = []
+
+    def push(self, item, priority):
+        heapq.heappush(self.queue, (-priority, item))
+
+    def pop(self):
+        if len(self.queue) == 0:
+            return None
+        priority, item = heapq.heappop(self.queue)
+        return item
+
+
+pq = PriorityQueue()
+
+n = int(input("Enter number of tasks: "))
+
+for i in range(n):
+    task = input("Enter task name: ")
+    priority = int(input("Enter priority: "))
+    pq.push(task, priority)
+
+
+print("Queue:", pq.queue)
+print("Pop:", pq.pop())
+print("Pop:", pq.pop())
+print("Pop:", pq.pop())
+print("Pop:", pq.pop())
+
+
+--------------------------------------------------
+FILE OUTPUT: assign14.py
+--------------------------------------------------
+Enter number of tasks: Enter task name: Enter priority: Queue: [(-3, '2')]
+Pop: 2
+Pop: None
+Pop: None
+Pop: None
+
+--------------------------------------------------
+FILE CODE: assign15.py
+--------------------------------------------------
+import heapq
+
+numbers = list(map(int, input("Enter numbers separated by space: ").split()))
+
+N = int(input("Enter N: "))
+
+largest_items = heapq.nlargest(N, numbers)
+smallest_items = heapq.nsmallest(N, numbers)
+
+print("Largest", N, "items:", largest_items)
+print("Smallest", N, "items:", smallest_items)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign15.py
+--------------------------------------------------
+Enter numbers separated by space: Enter N: Largest 2 items: [1]
+Smallest 2 items: [1]
+
+--------------------------------------------------
+FILE CODE: assign16.py
+--------------------------------------------------
+from operator import itemgetter
+from itertools import groupby
+
+stocks1 = {
+    "AAPL": 800,
+    "GOOG": 1200,
+    "MSFT": 700,
+    "AMZN": 1500,
+    "TSLA": 800,
+    "META": 900
+}
+
+stocks2 = {
+    "AAPL": 800,
+    "GOOG": 1100,
+    "MSFT": 700,
+    "NFLX": 950,
+    "TSLA": 820
+}
+
+print("First dictionary:", stocks1)
+print("Second dictionary:", stocks2)
+
+
+print("Minimum price stock:", min(stocks1.items(), key=itemgetter(1)))
+print("Maximum price stock:", max(stocks1.items(), key=itemgetter(1)))
+
+
+print("Sorted using itemgetter:", sorted(stocks1.items(), key=itemgetter(1)))
+print("Sorted using lambda:", sorted(stocks1.items(), key=lambda x: x[1]))
+
+
+only_first = stocks1.keys() - stocks2.keys()
+print("Items only in first dictionary:", only_first)
+
+
+price_mismatch = {k for k in stocks1.keys() & stocks2.keys() if stocks1[k] != stocks2[k]}
+print("Items with different prices:", price_mismatch)
+
+
+unique_stocks = {}
+for k, v in stocks1.items():
+    if v not in unique_stocks.values():
+        unique_stocks[k] = v
+print("First dictionary after removing duplicate prices:", unique_stocks)
+
+
+sorted1 = dict(sorted(stocks1.items(), key=lambda x: x[1]))
+sorted2 = dict(sorted(stocks2.items(), key=lambda x: x[1]))
+print("Sorted first dictionary:", sorted1)
+print("Sorted second dictionary:", sorted2)
+
+
+sorted_items = sorted(stocks1.items(), key=lambda x: x[1] // 500)
+print("Grouping items by price multiple of 500:")
+for key, group in groupby(sorted_items, key=lambda x: x[1] // 500):
+    print(f"{key*500} - {(key+1)*500} :", list(group))
+
+
+items1 = [k for k, v in stocks1.items() if v == 800]
+items2 = [k for k, v in stocks2.items() if v == 800]
+
+print("Items with price 800 in first dictionary:", items1)
+print("Items with price 800 in second dictionary:", items2)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign16.py
+--------------------------------------------------
+First dictionary: {'AAPL': 800, 'GOOG': 1200, 'MSFT': 700, 'AMZN': 1500, 'TSLA': 800, 'META': 900}
+Second dictionary: {'AAPL': 800, 'GOOG': 1100, 'MSFT': 700, 'NFLX': 950, 'TSLA': 820}
+Minimum price stock: ('MSFT', 700)
+Maximum price stock: ('AMZN', 1500)
+Sorted using itemgetter: [('MSFT', 700), ('AAPL', 800), ('TSLA', 800), ('META', 900), ('GOOG', 1200), ('AMZN', 1500)]
+Sorted using lambda: [('MSFT', 700), ('AAPL', 800), ('TSLA', 800), ('META', 900), ('GOOG', 1200), ('AMZN', 1500)]
+Items only in first dictionary: {'AMZN', 'META'}
+Items with different prices: {'TSLA', 'GOOG'}
+First dictionary after removing duplicate prices: {'AAPL': 800, 'GOOG': 1200, 'MSFT': 700, 'AMZN': 1500, 'META': 900}
+Sorted first dictionary: {'MSFT': 700, 'AAPL': 800, 'TSLA': 800, 'META': 900, 'GOOG': 1200, 'AMZN': 1500}
+Sorted second dictionary: {'MSFT': 700, 'AAPL': 800, 'TSLA': 820, 'NFLX': 950, 'GOOG': 1100}
+Grouping items by price multiple of 500:
+500 - 1000 : [('AAPL', 800), ('MSFT', 700), ('TSLA', 800), ('META', 900)]
+1000 - 1500 : [('GOOG', 1200)]
+1500 - 2000 : [('AMZN', 1500)]
+Items with price 800 in first dictionary: ['AAPL', 'TSLA']
+Items with price 800 in second dictionary: ['AAPL']
+
+--------------------------------------------------
+FILE CODE: assign17.py
+--------------------------------------------------
+def flatten_dict(d, parent='', sep='.'):
+    flat = {}
+    for k, v in d.items():
+        key = parent + sep + k if parent else k
+        if isinstance(v, dict):
+            flat.update(flatten_dict(v, key, sep))
+        else:
+            flat[key] = v
+    return flat
+
+
+nested = {
+    'fullname': 'Alessandra',
+    'age': 41,
+    'phone-numbers': ['+447421234567', '+447423456789'],
+    'residence': {
+        'address': {
+            'first-line': 'Alexandra Rd',
+            'second-line': ''
+        },
+        'zip': 'N8 0PP',
+        'city': 'London',
+        'country': 'UK'
+    }
+}
+
+result = flatten_dict(nested)
+print(result)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign17.py
+--------------------------------------------------
+{'fullname': 'Alessandra', 'age': 41, 'phone-numbers': ['+447421234567', '+447423456789'], 'residence.address.first-line': 'Alexandra Rd', 'residence.address.second-line': '', 'residence.zip': 'N8 0PP', 'residence.city': 'London', 'residence.country': 'UK'}
+
+--------------------------------------------------
+FILE CODE: assign18.py
+--------------------------------------------------
+import pytest
+
+def power(a, b):
+    if a < 0 or b < 0:
+        raise ValueError("Negative values not allowed")
+    return a ** b
+
+
+@pytest.mark.parametrize("base, exp, result", [
+    (2, 2, 4),
+    (2, 3, 8),
+    (1, 9, 1),
+    (0, 9, 0)
+])
+def test_power(base, exp, result):
+    assert power(base, exp) == result
+
+
+def test_power_error():
+    with pytest.raises(ValueError):
+        power(-2, 3)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign18.py
+--------------------------------------------------
+Traceback (most recent call last):
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign18.py", line 1, in <module>
+    import pytest
+ModuleNotFoundError: No module named 'pytest'
+
+--------------------------------------------------
+FILE CODE: assign19.py
+--------------------------------------------------
+import cProfile
+
+def pythagorean_triples(n):
+    triples = []
+    for a in range(1, n):
+        for b in range(a, n):
+            for c in range(b, n):
+                if a*a + b*b == c*c:
+                    triples.append((a, b, c))
+    return triples
+
+
+def main():
+    n = 100
+    result = pythagorean_triples(n)
+    print(result)
+
+
+cProfile.run("main()")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign19.py
+--------------------------------------------------
+[(3, 4, 5), (5, 12, 13), (6, 8, 10), (7, 24, 25), (8, 15, 17), (9, 12, 15), (9, 40, 41), (10, 24, 26), (11, 60, 61), (12, 16, 20), (12, 35, 37), (13, 84, 85), (14, 48, 50), (15, 20, 25), (15, 36, 39), (16, 30, 34), (16, 63, 65), (18, 24, 30), (18, 80, 82), (20, 21, 29), (20, 48, 52), (21, 28, 35), (21, 72, 75), (24, 32, 40), (24, 45, 51), (24, 70, 74), (25, 60, 65), (27, 36, 45), (28, 45, 53), (30, 40, 50), (30, 72, 78), (32, 60, 68), (33, 44, 55), (33, 56, 65), (35, 84, 91), (36, 48, 60), (36, 77, 85), (39, 52, 65), (39, 80, 89), (40, 42, 58), (40, 75, 85), (42, 56, 70), (45, 60, 75), (48, 55, 73), (48, 64, 80), (51, 68, 85), (54, 72, 90), (57, 76, 95), (60, 63, 87), (65, 72, 97)]
+         60 function calls in 0.009 seconds
+
+   Ordered by: standard name
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.009    0.009 <string>:1(<module>)
+        1    0.000    0.000    0.009    0.009 assign19.py:13(main)
+        1    0.009    0.009    0.009    0.009 assign19.py:3(pythagorean_triples)
+        2    0.000    0.000    0.000    0.000 cp1252.py:18(encode)
+        2    0.000    0.000    0.000    0.000 {built-in method _codecs.charmap_encode}
+        1    0.000    0.000    0.009    0.009 {built-in method builtins.exec}
+        1    0.000    0.000    0.000    0.000 {built-in method builtins.print}
+       50    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+--------------------------------------------------
+FILE CODE: assign2.py
+--------------------------------------------------
+# Dictionary storing coupon codes and discount rates for each day
+coupons = {
+    "monday":    {"code": "MON10", "discount": 10},
+    "tuesday":   {"code": "TUE15", "discount": 15},
+    "wednesday": {"code": "WED20", "discount": 20},
+    "thursday":  {"code": "THU12", "discount": 12},
+    "friday":    {"code": "FRI18", "discount": 18},
+    "saturday":  {"code": "SAT25", "discount": 25},
+    "sunday":    {"code": "SUN30", "discount": 30}
+}
+
+# Take user input
+day = input("Enter the day of the week: ").lower()
+amount = float(input("Enter the purchase amount: "))
+
+# Check if the day exists in dictionary
+if day in coupons:
+    discount_rate = coupons[day]["discount"]
+    coupon_code = coupons[day]["code"]
+    
+    discount_amount = (discount_rate / 100) * amount
+    final_amount = amount - discount_amount
+    
+    print("\nCoupon Code:", coupon_code)
+    print("Discount Rate:", discount_rate, "%")
+    print("Discount Amount:", discount_amount)
+    print("Final Amount to Pay:", final_amount)
+else:
+    print("Invalid day entered!")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign2.py
+--------------------------------------------------
+Enter the day of the week: Enter the purchase amount: Invalid day entered!
+
+--------------------------------------------------
+FILE CODE: assign20.py
+--------------------------------------------------
+def process_file(filename):
+    token_dict = {}  
+    token_id = 1
+    tokenized_lines = []
+
+    
+    with open(filename, 'r') as f:
+        for line in f:
+            tokens = line.strip().split()   
+            tokenized_line = []
+
+            for token in tokens:
+                if token not in token_dict:
+                    token_dict[token] = token_id
+                    token_id += 1
+                tokenized_line.append(token_dict[token])
+
+            tokenized_lines.append(tokenized_line)
+
+    
+    max_len = max(len(line) for line in tokenized_lines)
+
+   
+    padded_lines = []
+    for line in tokenized_lines:
+        padded = line + [0]*(max_len - len(line))  
+        padded_lines.append(padded)
+
+    return token_dict, padded_lines
+
+
+
+dictionary, lines = process_file("input.txt")
+
+print("Token Dictionary:")
+print(dictionary)
+
+print("\nPadded Numerical Lines:")
+for l in lines:
+    print(l)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign20.py
+--------------------------------------------------
+Traceback (most recent call last):
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign20.py", line 33, in <module>
+    dictionary, lines = process_file("input.txt")
+                        ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign20.py", line 7, in process_file
+    with open(filename, 'r') as f:
+         ~~~~^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'input.txt'
+
+--------------------------------------------------
+FILE CODE: assign21.py
+--------------------------------------------------
+import re
+
+ones = ["","one","two","three","four","five","six","seven","eight","nine"]
+teens = ["ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"]
+tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"]
+
+def number_to_words(n):
+    n = int(n)
+
+    if n < 10:
+        return ones[n]
+
+    elif n < 20:
+        return teens[n-10]
+
+    elif n < 100:
+        return tens[n//10] + " " + ones[n%10]
+
+    elif n < 1000:
+        return ones[n//100] + " hundred and " + number_to_words(n%100)
+
+    elif n < 10000:  
+        first = n // 100
+        last = n % 100
+        return number_to_words(first) + " hundred and " + number_to_words(last)
+
+    else:
+        return str(n)
+
+
+
+with open("input.txt","r") as f:
+    text = f.read()
+
+
+numbers = re.findall(r'\d+', text)
+
+
+for num in numbers:
+    print(num, "→", number_to_words(num))
+
+
+--------------------------------------------------
+FILE OUTPUT: assign21.py
+--------------------------------------------------
+Traceback (most recent call last):
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign21.py", line 32, in <module>
+    with open("input.txt","r") as f:
+         ~~~~^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'input.txt'
+
+--------------------------------------------------
+FILE CODE: assign22.py
+--------------------------------------------------
+import re
+
+
+n, m = map(int, input().split())
+
+matrix = [input() for _ in range(n)]
+
+
+decoded = ''.join(matrix[row][col] for col in range(m) for row in range(n))
+
+
+decoded = re.sub(r'(?<=\w)[^\w]+(?=\w)', ' ', decoded)
+
+print(decoded)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign22.py
+--------------------------------------------------
+Traceback (most recent call last):
+  File "d:\PROGRAMMING\Java\Adv_OOPS\Assignment_4\assign22.py", line 4, in <module>
+    n, m = map(int, input().split())
+    ^^^^
+ValueError: not enough values to unpack (expected 2, got 1)
+
+--------------------------------------------------
+FILE CODE: assign23.py
+--------------------------------------------------
+import re
+
+roman = input().strip()
+
+pattern = r'^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$'
+
+if re.match(pattern, roman):
+    print(True)
+else:
+    print(False)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign23.py
+--------------------------------------------------
+False
+
+--------------------------------------------------
+FILE CODE: assign24.py
+--------------------------------------------------
+import re
+
+s = input()
+
+pattern = r'([a-zA-Z0-9])\1+'
+match = re.search(pattern, s)
+
+if match:
+    print("Group():", match.group(1))
+    print("Groups():", match.groups())
+    
+    pattern_named = r'(?P<repeat>[a-zA-Z0-9])\1+'
+    match_named = re.search(pattern_named, s)
+    print("Groupdict():", match_named.groupdict())
+else:
+    print(-1)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign24.py
+--------------------------------------------------
+-1
+
+--------------------------------------------------
+FILE CODE: assign25.py
+--------------------------------------------------
+import re
+
+n = int(input())
+
+pattern = r'(?<!^)#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b'
+
+for _ in range(n):
+    line = input()
+    matches = re.findall(pattern, line)
+    for m in matches:
+        print(m)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign25.py
+--------------------------------------------------
+[No Output / Blank]
+
+--------------------------------------------------
+FILE CODE: assign26.py
+--------------------------------------------------
+n = 6
+total_cells = n * n
+black_cells = total_cells // 2
+
+print("Number of black cells:", black_cells)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign26.py
+--------------------------------------------------
+Number of black cells: 18
+
+--------------------------------------------------
+FILE CODE: assign27.py
+--------------------------------------------------
+snake = input("Enter snake_case string: ")
+
+words = snake.split('_')
+
+
+pascal = ''.join(word.capitalize() for word in words)
+
+
+camel = words[0].lower() + ''.join(word.capitalize() for word in words[1:])
+
+
+kebab = '-'.join(words)
+
+print("Pascal Case:", pascal)
+print("Camel Case:", camel)
+print("Kebab Case:", kebab)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign27.py
+--------------------------------------------------
+Enter snake_case string: Pascal Case: 1
+Camel Case: 1
+Kebab Case: 1
+
+--------------------------------------------------
+FILE CODE: assign28.py
+--------------------------------------------------
+from collections import defaultdict
+
+words = input("Enter words separated by space: ").split()
+
+groups = defaultdict(int)
+
+for word in words:
+    key = ''.join(sorted(word))   
+    groups[key] += 1
+
+largest_subset = max(groups.values())
+
+print("Largest anagram subset size:", largest_subset)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign28.py
+--------------------------------------------------
+Enter words separated by space: Largest anagram subset size: 1
+
+--------------------------------------------------
+FILE CODE: assign29.py
+--------------------------------------------------
+def partition(arr, low, high):
+    pivot = arr[high]   
+    i = low - 1
+
+    for j in range(low, high):
+        if arr[j] <= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+
+    arr[i+1], arr[high] = arr[high], arr[i+1]
+    return i + 1
+
+
+def iterative_quicksort(arr):
+    stack = []
+
+    low = 0
+    high = len(arr) - 1
+
+    
+    stack.append((low, high))
+
+    while stack:
+        low, high = stack.pop()
+
+        if low < high:
+            pivot_index = partition(arr, low, high)
+
+           
+            stack.append((low, pivot_index - 1))
+
+            
+            stack.append((pivot_index + 1, high))
+
+
+
+arr = list(map(int, input("Enter numbers: ").split()))
+
+iterative_quicksort(arr)
+
+print("Sorted array:", arr)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign29.py
+--------------------------------------------------
+Enter numbers: Sorted array: [1]
+
+--------------------------------------------------
+FILE CODE: assign3.py
+--------------------------------------------------
+from itertools import compress, count, islice
+
+# Iterator that generates natural numbers (1, 2, 3, 4, ...)
+numbers = count(1)
+
+# Selector for even numbers (True if even, False otherwise)
+even_selector = (n % 2 == 0 for n in count(1))
+
+# Selector for odd numbers (True if odd, False otherwise)
+odd_selector = (n % 2 != 0 for n in count(1))
+
+# Compressed iterators
+even_numbers = compress(count(1), even_selector)
+odd_numbers = compress(count(1), odd_selector)
+
+# Print first 10 even numbers
+print("First 10 Even Numbers:")
+for num in islice(even_numbers, 10):
+    print(num, end=" ")
+
+print("\n")
+
+# Print first 10 odd numbers
+print("First 10 Odd Numbers:")
+for num in islice(odd_numbers, 10):
+    print(num, end=" ")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign3.py
+--------------------------------------------------
+First 10 Even Numbers:
+2 4 6 8 10 12 14 16 18 20 
+
+First 10 Odd Numbers:
+1 3 5 7 9 11 13 15 17 19
+
+--------------------------------------------------
+FILE CODE: assign30.py
+--------------------------------------------------
+def series(n, k, current=None, subtract=True):
+    
+    if current is None:
+        current = n
+
+    print(current, end=" ")
+
+    if current == n and not subtract:
+        return
+
+    if subtract:
+        if current - k <= 0:
+            series(n, k, current - k, False)
+        else:
+            series(n, k, current - k, True)
+    else:
+        series(n, k, current + k, False)
+
+
+
+N = int(input("Enter N: "))
+K = int(input("Enter K: "))
+
+series(N, K)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign30.py
+--------------------------------------------------
+Enter N: Enter K: 1 -1 1
+
+--------------------------------------------------
+FILE CODE: assign4.py
+--------------------------------------------------
+import re
+
+pattern = r'^(\+91|91)?[6-9]\d{9}$'
+
+phone = input("Enter mobile number: ")
+
+if re.fullmatch(pattern, phone):
+    print("Valid Indian mobile number")
+else:
+    print("Invalid mobile number")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign4.py
+--------------------------------------------------
+Enter mobile number: Invalid mobile number
+
+--------------------------------------------------
+FILE CODE: assign5.py
+--------------------------------------------------
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+# generate the fibbonaci series 
+gen = fibonacci()
+
+print("First 7 Fibonacci numbers:")
+for _ in range(7):
+    print(next(gen), end=" ")        
+
+
+# checking fibonacci 
+def is_fibonacci(num):
+    gen = fibonacci()
+    
+    while True:
+        value = next(gen)
+        
+        if value == num:
+            return True
+        if value > num:
+            return False
+  
+n = int(input("\nEnter a number to check: "))
+
+if is_fibonacci(n):
+    print("It is a Fibonacci number")
+else:
+    print("It is NOT a Fibonacci number")
+
+
+--------------------------------------------------
+FILE OUTPUT: assign5.py
+--------------------------------------------------
+First 7 Fibonacci numbers:
+0 1 1 2 3 5 8 
+Enter a number to check: It is a Fibonacci number
+
+--------------------------------------------------
+FILE CODE: assign6.py
+--------------------------------------------------
+# Write a simple program which loops over a list of user data 
+# (tuples containing a username, email and age) and 
+# adds each user to a directory if the user is at least 16 years old.
+# You do not need to store the age.
+# Write a simple exception hierarchy which defines a different exception for each of these error conditions: 
+# ● the username is not unique 
+# ● the age is not a positive integer
+# ● the user is under 16 
+# ● the email address is not valid (a simple check for a username, the @ symbol and a domain name is sufficient) 
+# Raise these exceptions in your program where appropriate. Whenever an exception occurs,
+# your program should move onto the next set of data in the list. 
+# Print a different error message for each different kind of exception. 
+
+class UserError (Exception):
+          """Base class for user related exception"""
+          pass
+class UserNameNotUnique(UserError):
+          pass
+class invalideAge(UserError):
+          pass
+class underAge(UserError):
+          pass
+class invalidemail(UserError):
+          pass
+
+def validation_function(username,age,email,directory):
+          if username in directory:
+                    raise UserNameNotUnique("UserName is already exits in the directoey")
+          if not isinstance(age,int) or age<=0 :
+                    raise invalideAge("The age is invalid for the user ")
+          if age<16 :
+                    raise underAge("Your age is not  16+ , so you cannot be added in the directory ")
+          if "@" not in email or "." not in email.split("@")[-1]:
+                    raise invalidemail("Invalid email format.")
+          directory[username]=email
+
+
+
+# main programme
+          
+users = [
+           ("alice", "alice@example.com", 20),
+           ("bob", "bobexample.com", 25),
+           ("charlie", "charlie@example.com", 15),
+           ("alice", "alice2@example.com", 30),
+           ("david", "david@example.com", -5),
+           ("eva", "eva@example.com", 18)
+          ]
+ 
+
+directory = {}
+
+for user in users:
+    username, email, age = user
+    
+    try:
+        validation_function(username, age,email, directory)
+        print(f"User '{username}' added successfully.")
+    
+    except UserNameNotUnique as e:
+        print(f"Error (Duplicate Username): {e}")
+    
+    except invalideAge as e:
+        print(f"Error (Invalid Age): {e}")
+    
+    except underAge as e:
+        print(f"Error (Underage): {e}")
+    
+    except invalidemail as e:
+        print(f"Error (Invalid Email): {e}")
+
+print("\nFinal Directory:")
+print(directory)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign6.py
+--------------------------------------------------
+User 'alice' added successfully.
+Error (Invalid Email): Invalid email format.
+Error (Underage): Your age is not  16+ , so you cannot be added in the directory 
+Error (Duplicate Username): UserName is already exits in the directoey
+Error (Invalid Age): The age is invalid for the user 
+User 'eva' added successfully.
+
+Final Directory:
+{'alice': 'alice@example.com', 'eva': 'eva@example.com'}
+
+--------------------------------------------------
+FILE CODE: assign7.py
+--------------------------------------------------
+import os
+
+def findfiles(directory):
+          for entry in os.listdir(directory):
+                    path=os.path.join(directory,entry)
+                    
+                    if os.path.isdir(path):
+                              yield from findfiles(path)
+                    else:
+                              yield path 
+
+directory= input("Enter the file path")
+
+if not os.path.exists(directory):
+          print("The specified path does not exists")
+elif not os.path.isdir(directory):
+          print("This is not a directory")
+else:
+          print("\n Files found\n")
+          for file_paths in findfiles(directory):
+                    print(file_paths)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign7.py
+--------------------------------------------------
+Enter the file pathThe specified path does not exists
+
+--------------------------------------------------
+FILE CODE: assign8.py
+--------------------------------------------------
+N = 50
+
+multiples_of_five = list(filter(lambda x: x % 5 == 0, range(1, N + 1)))
+
+print(multiples_of_five)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign8.py
+--------------------------------------------------
+[5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+
+--------------------------------------------------
+FILE CODE: assign9.py
+--------------------------------------------------
+import string
+
+for index, letter in enumerate(string.ascii_lowercase, start=1):
+    print(index, letter)
+
+
+--------------------------------------------------
+FILE OUTPUT: assign9.py
+--------------------------------------------------
+1 a
+2 b
+3 c
+4 d
+5 e
+6 f
+7 g
+8 h
+9 i
+10 j
+11 k
+12 l
+13 m
+14 n
+15 o
+16 p
+17 q
+18 r
+19 s
+20 t
+21 u
+22 v
+23 w
+24 x
+25 y
+26 z
+
